@@ -189,9 +189,10 @@
 
 
     import {
-        ref,
-        update
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    ref,
+    update,
+    get
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 
     /* =====================================================
@@ -232,89 +233,152 @@
 
     }
 
+    
+/* =====================================================
+   LOAD RESULT AND QUIZ SETTINGS
+   ===================================================== */
 
-    /* =====================================================
-       DISPLAY SCORE
-       ===================================================== */
+async function loadResult() {
 
-    if (score !== null) {
+    if (!quizId || !resultId) {
+
+        document.getElementById(
+            "result-message"
+        ).textContent =
+            "زانیاری ئەنجامەکە نەدۆزرایەوە.";
+
+        return;
+    }
+
+    try {
+
+        // Get student result from Firebase
+        const resultSnapshot = await get(
+            ref(
+                database,
+                "results/" + quizId + "/" + resultId
+            )
+        );
+
+        if (!resultSnapshot.exists()) {
+
+            document.getElementById(
+                "result-message"
+            ).textContent =
+                "ئەنجامی تاقیکردنەوەکەت نەدۆزرایەوە.";
+
+            return;
+        }
+
+        const resultData = resultSnapshot.val();
+
+        const score = Number(resultData.score);
+        const total = Number(resultData.total);
+
+
+        // Get quiz settings from Firebase
+        const quizSnapshot = await get(
+            ref(
+                database,
+                "quizzes/" + quizId
+            )
+        );
+
+        const quizData = quizSnapshot.exists()
+            ? quizSnapshot.val()
+            : {};
+
+
+        // Old quizzes without this setting show results
+        const showResults =
+            quizData.showResults !== false;
+
+
+        const scoreBox = document.querySelector(
+            ".score-box"
+        );
+
+        const message = document.getElementById(
+            "result-message"
+        );
+
+
+        // Hide results if the teacher selected No
+        if (!showResults) {
+
+            scoreBox.style.display = "none";
+
+            message.textContent =
+                "تاقیکردنەوەکەت بە سەرکەوتوویی تەواو کرد! مامۆستا بڕیاری داوە ئەنجامەکان لەم پەڕەیەدا پیشان نەدرێن. دەتوانیت دواتر لە ڕاگەیاندنە فەرمییەکان ئاگاداری ئەنجامەکەت ببیت.";
+
+            return;
+        }
+
+
+        // Show results if the teacher selected Yes
+        scoreBox.style.display = "block";
 
         document.getElementById(
             "score"
-        ).textContent =
-            score;
-
-    }
-
-
-    /* =====================================================
-       DISPLAY TOTAL
-       ===================================================== */
-
-    if (total !== null) {
+        ).textContent = score;
 
         document.getElementById(
             "total"
-        ).textContent =
-            "لە " + total;
-
-    }
+        ).textContent = "لە " + total;
 
 
-    /* =====================================================
-       RESULT MESSAGE
-       ===================================================== */
+        // Calculate percentage and display feedback
+        if (total > 0) {
 
-    if (
-        score !== null &&
-        total !== null &&
-        Number(total) > 0
-    ) {
-
-        const percentage =
-            (
-                Number(score) /
-                Number(total)
-            ) * 100;
+            const percentage =
+                (score / total) * 100;
 
 
-        const message =
-            document.getElementById(
-                "result-message"
-            );
+            if (percentage >= 90) {
 
+                message.textContent =
+                    "زۆر باشە! ئەنجامێکی نایابە.";
 
-        if (
-            percentage >= 90
-        ) {
+            } else if (percentage >= 70) {
 
-            message.textContent =
-                "زۆر باشە! ئەنجامێکی نایابە.";
+                message.textContent =
+                    "باشە! بەردەوام بە.";
 
-        } else if (
-            percentage >= 70
-        ) {
+            } else if (percentage >= 50) {
 
-            message.textContent =
-                "باشە! بەردەوام بە.";
+                message.textContent =
+                    "باشە، بەڵام هێشتا دەتوانیت باشتر بیت.";
 
-        } else if (
-            percentage >= 50
-        ) {
+            } else {
 
-            message.textContent =
-                "باشە، بەڵام هێشتا دەتوانیت باشتر بیت.";
+                message.textContent =
+                    "هەوڵێکی باش بوو. دووبارە هەوڵ بدەرەوە!";
 
-        } else {
-
-            message.textContent =
-                "هەوڵێکی باش بوو. دووبارە هەوڵ بدەرەوە!";
+            }
 
         }
 
+    } catch (error) {
+
+        console.error(
+            "Load result error:",
+            error
+        );
+
+        document.getElementById(
+            "result-message"
+        ).textContent =
+            "کێشەیەک ڕوویدا لە بارکردنی ئەنجامەکەت.";
+
     }
 
+}
 
+loadResult();
+
+
+
+  
     /* =====================================================
        NOTE ELEMENTS
        ===================================================== */
