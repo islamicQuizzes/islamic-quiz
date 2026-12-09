@@ -100,6 +100,26 @@
 
                     </select>
 
+                    
+<!-- SHOW RESULTS SETTING -->
+
+<label for="show-results">
+    Show Results to Students
+</label>
+
+<select id="show-results">
+
+    <option value="true" selected>
+        Yes, show results
+    </option>
+
+    <option value="false">
+        No, hide results
+    </option>
+
+</select>
+
+
 
                     <!-- Question Display -->
 
@@ -470,8 +490,15 @@
                                 .getElementById(
                                     "timer-per-question"
                                 )
-                                .value
-                        );
+                        .value);
+
+                    
+// Get Show Results Setting
+const showResults =
+    document.getElementById(
+        "show-results"
+    ).value === "true";
+
 
                         const quizStartTime =
     document.getElementById(
@@ -664,6 +691,14 @@ if (quizStartTime && quizEndTime) {
                                 timerPerQuestion:
     timerPerQuestion,
 
+
+timerPerQuestion:
+    timerPerQuestion,
+
+// Save Show Results Setting
+showResults:
+    showResults,
+
 quizStartTime:
     quizStartTime
         ? new Date(quizStartTime).getTime()
@@ -676,6 +711,7 @@ quizEndTime:
 
 createdAt:
     Date.now()
+
 
                             }
                         );
