@@ -75,8 +75,11 @@
 
             <!-- TELEGRAM ANNOUNCEMENT -->
 
-<div class="telegram-notice">
 
+
+            <div class="telegram-notice" id="telegram-notice" style="display: none;">
+
+            
     <div class="telegram-notice-icon">
     <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -295,25 +298,34 @@ async function loadResult() {
 
 
         const scoreBox = document.querySelector(
-            ".score-box"
-        );
+    ".score-box"
+);
 
-        const message = document.getElementById(
-            "result-message"
-        );
+const message = document.getElementById(
+    "result-message"
+);
+
+const telegramNotice = document.getElementById(
+    "telegram-notice"
+);
 
 
-        // Hide results if the teacher selected No
-        if (!showResults) {
+      // Hide results and show Telegram if the teacher selected No
+if (!showResults) {
 
-            scoreBox.style.display = "none";
+    scoreBox.style.display = "none";
 
-            message.textContent =
-                "تاقیکردنەوەکەت بە سەرکەوتوویی تەواو کرد! مامۆستا بڕیاری داوە ئەنجامەکان لەم پەڕەیەدا پیشان نەدرێن. دەتوانیت دواتر لە ڕاگەیاندنە فەرمییەکان ئاگاداری ئەنجامەکەت ببیت.";
+    telegramNotice.style.display = "block";
 
-            return;
-        }
+    message.textContent =
+        "تاقیکردنەوەکەت بە سەرکەوتوویی تەواو کرد! مامۆستا بڕیاری داوە ئەنجامەکان لەم پەڕەیەدا پیشان نەدرێن. دەتوانیت دواتر لە ڕاگەیاندنە فەرمییەکان ئاگاداری ئەنجامەکەت ببیت.";
 
+    return;
+}
+
+
+        // Hide Telegram when results are visible
+telegramNotice.style.display = "none";
 
         // Show results if the teacher selected Yes
         scoreBox.style.display = "block";
