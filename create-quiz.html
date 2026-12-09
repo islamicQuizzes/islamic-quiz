@@ -688,10 +688,7 @@ if (quizStartTime && quizEndTime) {
                                 questionDisplayMode:
                                     questionDisplayMode,
 
-                                timerPerQuestion:
-    timerPerQuestion,
-
-
+                              
 timerPerQuestion:
     timerPerQuestion,
 
@@ -703,6 +700,7 @@ quizStartTime:
     quizStartTime
         ? new Date(quizStartTime).getTime()
         : null,
+
 
 quizEndTime:
     quizEndTime
@@ -808,19 +806,22 @@ createdAt:
                         );
 
 
-                        console.log(
-                            "Quiz settings saved:",
-                            {
-                                pointsPerQuestion:
-                                    pointsPerQuestion,
+                       console.log(
+    "Quiz settings saved:",
+    {
+        pointsPerQuestion:
+            pointsPerQuestion,
 
-                                questionDisplayMode:
-                                    questionDisplayMode,
+        questionDisplayMode:
+            questionDisplayMode,
 
-                                timerPerQuestion:
-                                    timerPerQuestion
-                            }
-                        );
+        timerPerQuestion:
+            timerPerQuestion,
+
+        showResults:
+            showResults
+    }
+);
 
 
                         console.log(
